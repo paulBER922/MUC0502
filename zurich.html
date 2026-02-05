@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>BER News Ticker mit fester Uhrzeit</title>
+
+<style>
+  body {
+    margin: 0;
+    background: transparent;
+    overflow: hidden;
+    font-family: Calibri, sans-serif;
+  }
+
+  /* Obere News-Leiste */
+  .headline-bar {
+    position: fixed;
+    bottom: 60px;              /* sitzt direkt über dem Ticker */
+    width: 100%;
+    height: 30px;              /* halb so hoch wie der Ticker */
+    background-color: black;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 2px solid black;
+    box-sizing: border-box;
+  }
+
+  /* dünner weißer Rahmen oberhalb */
+  .headline-bar::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+  }
+
+  /* Ticker */
+  .ticker {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #c40000;
+    display: flex;
+    align-items: center;
+    border-top: 4px solid white;
+    border-bottom: 4px solid white;
+    box-sizing: border-box;
+  }
+
+  /* Uhrzeit */
+  .clock {
+    background-color: black;
+    color: white;
+    font-size: 30px;
+    height: 100%;
+    width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  /* Nachrichtenbereich */
+  .messages {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .message {
+    position: absolute;
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+    opacity: 0;
+    visibility: hidden;
+    animation: fadeCycle 80s infinite;
+  }
+
+  .message:nth-child(1)  { animation-delay: 0s; }
+  .message:nth-child(2)  { animation-delay: 8s; }
+  .message:nth-child(3)  { animation-delay: 16s; }
+  .message:nth-child(4)  { animation-delay: 24s; }
+  .message:nth-child(5)  { animation-delay: 32s; }
+  .message:nth-child(6)  { animation-delay: 40s; }
+  .message:nth-child(7)  { animation-delay: 48s; }
+  .message:nth-child(8)  { animation-delay: 56s; }
+  .message:nth-child(9)  { animation-delay: 64s; }
+  .message:nth-child(10) { animation-delay: 72s; }
+
+  @keyframes fadeCycle {
+    0%    { opacity: 0; visibility: hidden; }
+    1.25% { opacity: 1; visibility: visible; }
+    8.75% { opacity: 1; visibility: visible; }
+    10%   { opacity: 0; visibility: hidden; }
+    100%  { opacity: 0; visibility: hidden; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Obere Leiste -->
+<div class="headline-bar">
+  München Airport News
+</div>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="clock" id="clock">00:00:00</div>
+
+  <div class="messages">
+    <div class="message">🔴 Willkommen am Flughafen München</div>
+    <div class="message">🔴 A320neo Lufthansa D-AING 100 Years Livery 14:10 Uhr aus Frankfurt</div>
+    <div class="message">🔴 A350 Lufthansa D-AIXL 100 Years Livery kommt 17:30 Uhr aus SFO</div>
+    <div class="message">🔴 "Royal Flight of Oman"a B747-800 heute 10:30 Uhr gestartet</div>
+    <div class="message">🔴 Emirates nach Dubai startet um 14:30 Uhr mit A380</div>
+    <div class="message">🔴 Flughafen München zählte 43.405.600 Passagiere im Jahr 2025</div>
+    <div class="message">🔴 Außerdem 337.438 Flugbewegungen im Jahr 2025</div>
+    <div class="message">🔴 Wetter am MUC/EDDM: 0 bis 5 Grad bei wechselnder Bewölkung</div>
+    <div class="message">🔴 Südbahn 06R/24L: 4000m lang, 60m breit</div>
+    <div class="message">🔴 Nordbahn 06L/24R: 4000m lang, 60m breit</div>
+  </div>
+</div>
+
+<script>
+  function updateClockBerlin() {
+    const clock = document.getElementById('clock');
+    const now = new Date();
+    const options = {
+      timeZone: 'Europe/Berlin',
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    };
+    clock.textContent = now.toLocaleTimeString('de-DE', options);
+  }
+
+  updateClockBerlin();
+  setInterval(updateClockBerlin, 1000);
+</script>
+
+</body>
+</html>
